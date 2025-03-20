@@ -27,12 +27,11 @@ public class SeleccionaComboBox implements Task {
     @Override
     public <T extends Actor> void performAs(T actor){
 
-            actor.should(seeThat(ElementoEsVisible.EnElPage(combobox, 20, 3)));
-
+            actor.should(seeThat(ElementoEsVisible.EnElPage(combobox, 20, 1)));
+            actor.should(seeThat(ElementoEsClickable.EnElPage(combobox,5,3)));
             //Extraer la propiedad texto del actor
             String texto_combobox = combobox.resolveFor(actor).getText();
             System.out.println("Texto mostrado en pantalla: " + texto_combobox);
-
             // Lógica para validar si el texto del actor coincide con lo que se desea seleccionar
             // OBS: Si la opción ya está seleccionada no se hace nada
             if (!texto_combobox.contains(optionText)) {

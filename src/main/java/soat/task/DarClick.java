@@ -30,8 +30,8 @@ public class DarClick implements Task {
     // Metodo para realizar la acción de dar clic en un elemento
     @Override
     public <T extends Actor> void performAs(T actor){
-        actor.should(seeThat(ElementoEsVisible.EnElPage(target,10,3)));
-        actor.should(seeThat(ElementoEsClickable.EnElPage(target,10,3)));
+        actor.should(seeThat(ElementoEsVisible.EnElPage(target,20,2)));
+        actor.should(seeThat(ElementoEsClickable.EnElPage(target,20,2)));
         System.out.println("Se hace click en el elemento : " + target.getName());
         actor.attemptsTo(Click.on(target));
     }

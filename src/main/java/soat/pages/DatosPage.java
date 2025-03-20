@@ -6,7 +6,7 @@ import net.thucydides.core.pages.PageObject;
 
 public class DatosPage extends PageObject{
 
-    public static final Target CBOX_CLASE = Target.the("Combo box de Clase").located(By.xpath("//*[input[@class='is-input peer']]//*[contains(text(),'Clase')]"));
+    public static final Target CBOX_CLASE = Target.the("Combo box de Clase").located(By.xpath("//label[@class='is-input-label' and text()='Clase']"));
     public static final Target CBOX_MARCA = Target.the("Combo box de Marca").located(By.xpath("//*[input[@class='is-input peer']]//*[contains(text(),'Marca')]"));
     public static final Target CBOX_MODELO = Target.the("Combo box de Modelo").located(By.xpath("//*[input[@class='is-input peer']]//*[contains(text(),'Modelo')]"));
     public static final Target CBOX_USO = Target.the("Combo box de Clase").located(By.xpath("//*[input[@class='is-input peer']]//*[contains(text(),'Uso')]"));

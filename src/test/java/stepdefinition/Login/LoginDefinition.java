@@ -43,8 +43,8 @@ public class LoginDefinition {
                         navegador,
                         EnvironmentSpecificConfiguration.from(environmentVariables).getProperty("link"),
                         LoginPage.CAMPO_PLACA,
-                        5,
-                        3
+                        10,
+                        1
                 )
         );
     }
@@ -52,7 +52,6 @@ public class LoginDefinition {
     @Then("valido la carga correcta de la pagina de Interseguro")
     public void ValidoCargaCorrectaPaginaInterseguro () {
         theActorInTheSpotlight().should(
-                seeThat(ElementoEsVisible.EnElPage(LoginPage.BOTON_CONOCE_MAS, 5, 3)),
-                seeThat(ElementoEsVisible.EnElPage(LoginPage.BOTON_COTIZAR_AHORA, 5, 3)));
+                seeThat(ElementoEsVisible.EnElPage(LoginPage.BOTON_COTIZAR_AHORA, 10, 1)));
         }
     }

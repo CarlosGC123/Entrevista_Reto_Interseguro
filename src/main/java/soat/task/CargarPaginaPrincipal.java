@@ -38,7 +38,7 @@ public class CargarPaginaPrincipal implements Task {
         int contador = 0;
         while (contador < max_intentos) {
             try {
-                if (ElementoEsVisible.EnElPage(target1,5,3).answeredBy(actor)) {
+                if (ElementoEsVisible.EnElPage(target1,20,2).answeredBy(actor)) {
                     return;
                 }
             } catch (Exception e) {
