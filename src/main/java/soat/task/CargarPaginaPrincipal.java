@@ -1,4 +1,4 @@
-package soat.interaction;
+package soat.task;
 
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Actor;
@@ -15,22 +15,20 @@ public class CargarPaginaPrincipal implements Task {
 
     private final String url;
     private final Target target1;
-    private final Target target2;
     private final int max_intentos;
     private final long tiempo_espera;
     private final WebDriver navegador;
 
-    public CargarPaginaPrincipal(WebDriver navegador, String url, Target target1, Target target2, int maxIntentos, long tiempoEspera) {
+    public CargarPaginaPrincipal(WebDriver navegador, String url, Target target1, int maxIntentos, long tiempoEspera) {
         this.url = url;
         this.target1 = target1;
-        this.target2 = target2;
         this.max_intentos = maxIntentos;
         this.tiempo_espera = tiempoEspera;
         this.navegador = navegador;
     }
 
-    public static CargarPaginaPrincipal EnLaUrl(WebDriver navegador, String url,Target target1, Target target2, int maxIntentos, long tiempoEspera) {
-        return new CargarPaginaPrincipal(navegador, url, target1, target2, maxIntentos, tiempoEspera);
+    public static CargarPaginaPrincipal EnLaUrl(WebDriver navegador, String url,Target target1, int maxIntentos, long tiempoEspera) {
+        return new CargarPaginaPrincipal(navegador, url, target1, maxIntentos, tiempoEspera);
     }
 
     @Override
