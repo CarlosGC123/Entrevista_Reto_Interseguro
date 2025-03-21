@@ -15,6 +15,7 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.core.pages.ListOfWebElementFacades;
 import org.openqa.selenium.By;
+import soat.util.GlobalVariables;
 
 public class EncontrarMenorYClick implements Task {
 
@@ -34,34 +35,42 @@ public class EncontrarMenorYClick implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        ListOfWebElementFacades filas = tabla.resolveAllFor(actor);
+
+        //Defino lista de elementos web hechos por el actor
+        ListOfWebElementFacades columnas = tabla.resolveAllFor(actor);
+
+        //Iniciliazo con un valor maximo
         int menorNumero = Integer.MAX_VALUE;
-        WebElementFacade menorElemento = null;
+
+        //Inicializo el elemento objetivo
         WebElementFacade elementoClick = null;
 
         try {
-            for (WebElementFacade fila : filas) {
-                WebElementFacade columnaNumerica = fila.findBy(By.xpath(columnaNumericaXPath));
+            System.out.println("Numero de columnas encontradas: " + columnas.size());
+            for (WebElementFacade columna : columnas) {
+                WebElementFacade columnaNumerica = columna.findBy(By.xpath(columnaNumericaXPath));
                 String texto = columnaNumerica.getText().replace(",", ""); // Elimina comas para la conversión
                 int numero = Integer.parseInt(texto);
+                System.out.println("Numero encontrado: " + numero);
 
                 if (numero < menorNumero) {
                     menorNumero = numero;
-                    menorElemento = fila.findBy(By.xpath(columnaNumericaXPath));
-                    elementoClick = fila.findBy(By.xpath(columnaClickXPath));
+                    elementoClick = columna.findBy(By.xpath(columnaClickXPath));
                 }
             }
 
             if (elementoClick != null) {
+                System.out.println("Menor numero encontrado: " + menorNumero);
+                GlobalVariables.precio = String.valueOf(menorNumero);
                 elementoClick.click();
 
             } else {
-                throw new AssertionError("No se encontró ningún elemento con un número válido.");
+                throw new AssertionError("No se encontro ningun elemento con un numero valido.");
             }
         } catch (NumberFormatException e) {
-            throw new AssertionError("Error: Uno de los elementos no contiene un número válido.", e);
+            throw new AssertionError("Error: Uno de los elementos no contiene un numero valido.", e);
         } catch (Exception e) {
-            throw new AssertionError("Ocurrió un error: " + e.getMessage(), e);
+            throw new AssertionError("Ocurrio un error: " + e.getMessage(), e);
         }
     }
 }

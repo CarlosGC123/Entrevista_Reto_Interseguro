@@ -6,6 +6,9 @@ import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.Task;
 import soat.question.ElementoEsClickable;
 import soat.question.ElementoEsVisible;
+
+import java.util.concurrent.TimeUnit;
+
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 
 /*
@@ -30,9 +33,16 @@ public class DarClick implements Task {
     // Metodo para realizar la acción de dar clic en un elemento
     @Override
     public <T extends Actor> void performAs(T actor){
-        actor.should(seeThat(ElementoEsVisible.EnElPage(target,20,2)));
-        actor.should(seeThat(ElementoEsClickable.EnElPage(target,20,2)));
-        System.out.println("Se hace click en el elemento : " + target.getName());
-        actor.attemptsTo(Click.on(target));
+        try {
+            actor.should(seeThat(ElementoEsVisible.EnElPage(target,20,2)));
+            TimeUnit.SECONDS.sleep(3);
+            actor.should(seeThat(ElementoEsClickable.EnElPage(target,20,2)));
+            System.out.println("Se hace click en el elemento : " + target.getName());
+            actor.attemptsTo(Click.on(target));
+        }
+        catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

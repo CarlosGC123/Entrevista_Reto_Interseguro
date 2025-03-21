@@ -54,4 +54,9 @@ public class LoginDefinition {
         theActorInTheSpotlight().should(
                 seeThat(ElementoEsVisible.EnElPage(LoginPage.BOTON_COTIZAR_AHORA, 10, 1)));
         }
+
+    @Then("valido el mensaje de error por caracteres diferente de 6")
+    public void validoElMensajeDeErrorPorCaracteresDiferenteDe() {
+        theActorInTheSpotlight().should(seeThat(ElementoEsVisible.EnElPage(LoginPage.TEXT_ERROR_6_CARACTERES,10,2)));
     }
+}
