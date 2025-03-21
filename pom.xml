@@ -166,35 +166,6 @@
                     </execution>
                 </executions>
             </plugin>
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-antrun-plugin</artifactId>-->
-<!--                <version>1.8</version>-->
-<!--                <executions>-->
-<!--                    <execution>-->
-<!--                        <id>backup-serenity-report</id>-->
-<!--                        <phase>post-integration-test</phase>-->
-<!--                        <configuration>-->
-<!--                            <target>-->
-<!--                                <mkdir dir="backup-reportes-pruebas"/>-->
-<!--                                <copy todir="backup-reportes-pruebas/Reporte-Serenity-${maven.build.timestamp}">-->
-<!--                                    <fileset dir="target/site/serenity" erroronmissingdir="false"/>-->
-<!--                                </copy>-->
-<!--                                <zip destfile="backup-reportes-pruebas/Reporte-Serenity-${maven.build.timestamp}.zip">-->
-<!--                                    <fileset dir="backup-reportes-pruebas/Reporte-Serenity-${maven.build.timestamp}"/>-->
-<!--                                </zip>-->
-<!--                                <delete dir="backup-reportes-pruebas/Reporte-Serenity-${maven.build.timestamp}"/>-->
-<!--                                <exec executable="cmd">-->
-<!--                                    <arg value="/c"/>-->
-<!--                                </exec>-->
-<!--                            </target>-->
-<!--                        </configuration>-->
-<!--                        <goals>-->
-<!--                            <goal>run</goal>-->
-<!--                        </goals>-->
-<!--                    </execution>-->
-<!--                </executions>-->
-<!--            </plugin>-->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
